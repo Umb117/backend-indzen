@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="header__container">
+    <div class="header__logo">
+      <a href="/"><img src="/images/logo.png" alt="Логотип" width="100" class="header__logo-image"></a>
+    </div>
+    <div class="header__search">
+      <form class="search-form">
+          <label>
+              <input type="text" placeholder="Поиск..." class="search-form__input">
+          </label>
+          <button type="submit" class="search-form__button">Найти</button>
+      </form>
+    </div>
+    <div class="header__user">
+      {{> session-info session=session}}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,88 @@
+<article class="article">
+    <header class="article__header">
+        <div class="channel">
+            <img src="{{channel.avatar}}" alt="{{channel.name}}" class="channel__avatar">
+            <div class="channel__info">
+                <strong class="channel__name">{{channel.name}}</strong>
+                <span class="channel__subscribers">{{channel.subscribers}} подписчиков</span>
+            </div>
+            <button class="channel__subscribe-btn" type="button">Подписаться</button>
+        </div>
+
+        <h1 class="article__title">{{articleTitle}}</h1>
+        <time datetime="{{dateISO}}" class="article__date">{{date}}</time>
+        <button class="article__save-btn" type="button" data-article-id="{{articleId}}">
+            <img src="/images/star-icon.svg" alt="Сохранить" class="article__save-icon">
+        </button>
+    </header>
+
+    <img src="{{image}}" alt="{{articleTitle}}" width="600" class="article__image">
+
+    {{{content}}}
+
+    <footer class="article__actions">
+        <div class="actions">
+            <button type="button" class="actions__button actions__button--like">
+                <img src="/images/like-icon.png" alt="Нравится" width="20" class="actions__icon">
+                <span class="actions__count">{{likes}}</span>
+            </button>
+            <button type="button" class="actions__button actions__button--comment">
+                <img src="/images/comment-icon.png" alt="Комментарии" width="20" class="actions__icon">
+                <span class="actions__count">{{comments}}</span>
+            </button>
+        </div>
+    </footer>
+
+    <section class="comments-section">
+        <h2 class="comments-section__title">Комментарии</h2>
+
+        {{> comment-form session=session}}
+
+        <template id="commentTemplate">
+            <article class="comment" data-comment-id="">
+                <div class="comment__header">
+                    <div class="comment__author">
+                        <img src="/images/user-avatar.png" alt="Аватар" class="comment__avatar">
+                        <div class="comment__info">
+                            <strong class="comment__name"></strong>
+                            <time class="comment__date"></time>
+                        </div>
+                    </div>
+                    <div class="comment__actions">
+                        <button class="comment__edit-btn" type="button" title="Редактировать">✏️</button>
+                        <button class="comment__delete-btn" type="button" title="Удалить">🗑️</button>
+                    </div>
+                </div>
+                <div class="comment__content">
+                    <p class="comment__text"></p>
+                </div>
+            </article>
+        </template>
+
+        <div id="commentsList" class="comments-list"></div>
+
+        <div class="comments-empty" id="commentsEmptyState">
+            <div class="empty-state">
+                <img src="/images/empty-comments.svg" alt="Нет комментариев" class="empty-state__icon" width="80">
+                <h3 class="empty-state__title">Пока нет комментариев</h3>
+                <p class="empty-state__description">Будьте первым, кто оставит комментарий!</p>
+            </div>
+        </div>
+
+        <template id="loaderTemplate">
+            <div class="comments-loader">
+                <div class="loader-spinner"></div>
+                <p>Загружаем комментарии...</p>
+            </div>
+        </template>
+
+        <template id="errorTemplate">
+            <div class="comments-error">
+                <div class="error-icon">⚠️</div>
+                <h3 class="error-title">Не удалось загрузить комментарии</h3>
+                <p class="error-message"></p>
+                <button class="retry-btn">Попробовать снова</button>
+            </div>
+        </template>
+    </section>
+</article>

@@ -1,0 +1,22 @@
+<nav class="mobile-nav">
+    <ul class="mobile-nav__list">
+        <li class="mobile-nav__item">
+            <a href="/" class="mobile-nav__link {{#if (eq activePage 'index')}}nav-link--active{{/if}}">
+                <img src="/images/home-icon.svg" alt="Главная" class="mobile-nav__icon">
+                <span>Главная</span>
+            </a>
+        </li>
+        <li class="mobile-nav__item">
+            <a href="/subscriptions" class="mobile-nav__link {{#if (eq activePage 'subscriptions')}}nav-link--active{{/if}}">
+                <img src="/images/bell-icon.svg" alt="Подписки" class="mobile-nav__icon">
+                <span>Подписки</span>
+            </a>
+        </li>
+        <li class="mobile-nav__item">
+            <a href="/saved-articles" class="mobile-nav__link {{#if (eq activePage 'saved-articles')}}nav-link--active{{/if}}">
+                <img src="/images/star-icon.svg" alt="Сохранённое" class="mobile-nav__icon">
+                <span>Сохранённое</span>
+            </a>
+        </li>
+    </ul>
+</nav>

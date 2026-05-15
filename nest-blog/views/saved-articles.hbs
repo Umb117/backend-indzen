@@ -1,0 +1,22 @@
+<div class="saved-articles">
+    <header class="saved-articles__header">
+        <h1 class="saved-articles__title">Сохранённые статьи</h1>
+        <p class="saved-articles__count">Статей сохранено: <span id="savedCount">{{savedCount}}</span></p>
+    </header>
+
+    {{#if hasSavedArticles}}
+    <div class="articles-grid" id="savedArticlesList">
+        {{#each savedArticles}}
+            {{> article-card this showSubscribe=true}}
+        {{/each}}
+    </div>
+    {{else}}
+    <div class="saved-articles__empty" id="emptyState">
+        <div class="empty-state">
+            <img src="/images/star-off.svg" alt="Нет сохранённых статей" class="empty-state__icon" width="100">
+            <h2 class="empty-state__title">У вас пока нет сохранённых статей</h2>
+            <p class="empty-state__description">Сохраняйте интересные статьи, чтобы читать их позже</p>
+        </div>
+    </div>
+    {{/if}}
+</div>

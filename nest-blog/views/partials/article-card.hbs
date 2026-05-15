@@ -1,0 +1,46 @@
+<article class="article-card" data-article-id="{{id}}">
+    <a href="{{#if link}}{{link}}{{else}}/article/{{id}}{{/if}}" class="article-card__link" aria-label="Читать статью">
+        <img src="{{#if image}}{{image}}{{else}}/images/default-article.jpg{{/if}}" 
+             alt="{{title}}" width="300" class="article-card__image">
+    </a>
+
+    <div class="article-card__content">
+        <div class="channel">
+            <a href="{{#if channel.link}}{{channel.link}}{{else}}/channel/{{channel.id}}{{/if}}" class="channel__link">
+                <img src="{{#if channel.avatar}}{{channel.avatar}}{{else}}/images/default-avatar.png{{/if}}" 
+                     alt="{{channel.name}}" width="32" height="32" class="channel__avatar">
+            </a>
+            <div class="channel__info">
+                <a href="{{#if channel.link}}{{channel.link}}{{else}}/channel/{{channel.id}}{{/if}}" class="channel__link">
+                    <strong class="channel__name">{{channel.name}}</strong>
+                </a>
+                <span class="channel__subscribers">
+                    {{#if channel.subscribers}}
+                        {{channel.subscribers}}
+                    {{else}}
+                        {{channel.subscribers_count}} подписчиков
+                    {{/if}}
+                </span>
+                
+                <time datetime="{{#if dateISO}}{{dateISO}}{{else}}{{createdAt}}{{/if}}" class="article-card__date">
+                    {{#if date}}{{date}}{{else}}{{formatDate createdAt}}{{/if}}
+                </time>
+            </div>
+
+            {{#if showSubscribe}}
+                <button class="channel__subscribe-btn" type="button">Подписаться</button>
+            {{/if}}
+        </div>
+
+        <a href="{{#if link}}{{link}}{{else}}/article/{{id}}{{/if}}" class="article-card__link" aria-label="Читать статью">
+            <h3 class="article-card__title">{{title}}</h3>
+            <p class="article-card__preview">
+                {{#if preview}}
+                    {{preview}}
+                {{else}}
+                    {{truncate content 150}}
+                {{/if}}
+            </p>
+        </a>
+    </div>
+</article>

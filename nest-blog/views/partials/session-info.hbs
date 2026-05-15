@@ -1,0 +1,13 @@
+{{#if session.isAuthenticated}}
+<div class="header__user">
+    <a href="/profile" class="header__user-link">
+        <img src="{{session.avatar}}" alt="{{session.name}}" width="32" height="32" class="header__user-avatar">
+    </a>
+    <span class="header__user-name">{{session.name}}</span>
+</div>
+{{else}}
+<div class="header__auth">
+    <a href="/auth/login" class="btn btn-secondary">Войти</a>
+    <a href="/auth/register" class="btn btn-primary">Регистрация</a>
+</div>
+{{/if}}

@@ -1,0 +1,156 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Article {
+  id: ID!
+  title: String!
+  content: String!
+  preview: String
+  category: String!
+  image: String
+  likes: Int!
+  createdAt: DateTime!
+  author: User!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Comment {
+  id: ID!
+  content: String!
+  createdAt: DateTime!
+  authorId: String!
+  articleId: String!
+  author: User!
+  article: Article!
+}
+
+type Subscription {
+  id: ID!
+  subscriberId: String!
+  channelId: String!
+  subscriber: User!
+  channel: Channel!
+}
+
+type Channel {
+  id: ID!
+  name: String!
+  description: String
+  avatar: String
+  subscribers_count: Int!
+  createdAt: DateTime!
+  ownerId: String!
+  owner: User!
+  articles(limit: Int! = 5): [Article]!
+  subscribers: [Subscription]!
+}
+
+type SavedArticle {
+  id: ID!
+  userId: String!
+  articleId: String!
+  user: User!
+  article: Article!
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String!
+  avatar: String
+  articles: [Article]!
+  comments: [Comment]!
+  ownedChannels: [Channel]!
+  subscriptions: [Subscription]!
+  savedArticles: [SavedArticle]!
+}
+
+type Query {
+  articles(skip: Int! = 0, take: Int! = 10): [Article!]!
+  article(id: ID!): Article!
+  channels(skip: Int! = 0, take: Int! = 10): [Channel!]!
+  channel(id: ID!): Channel
+  users(skip: Int! = 0, take: Int! = 10): [User!]!
+  user(id: ID!): User!
+  comments(articleId: String!, skip: Int! = 0, take: Int! = 10): [Comment!]!
+  comment(id: ID!): Comment!
+  subscriptions(skip: Int! = 0, take: Int! = 10): [Subscription!]!
+  savedArticles(skip: Int! = 0, take: Int! = 10): [SavedArticle!]!
+  isArticleBookmarked(userId: String!, articleId: String!): Boolean!
+}
+
+type Mutation {
+  createArticle(input: CreateArticleInput!): Article!
+  incrementArticleLikes(id: String!): Article!
+  removeArticle(id: ID!): ID!
+  createChannel(input: CreateChannelInput!): Channel!
+  updateChannelInfo(id: ID!, input: UpdateChannelInput!): Channel!
+  removeChannel(id: ID!): ID!
+  registerUser(input: CreateUserInput!): User!
+  updateUserProfile(id: ID!, input: UpdateUserInput!): User!
+  removeUser(id: ID!): ID!
+  publishComment(input: AddCommentInput!): Comment!
+  removeComment(id: ID!): ID!
+  subscribeToChannel(input: SubscribeInput!): Subscription!
+  unsubscribeFromChannel(id: ID!): Boolean!
+  bookmarkArticle(input: SaveArticleInput!): SavedArticle!
+  unbookmarkArticle(id: ID!): ID!
+}
+
+input CreateArticleInput {
+  title: String!
+  content: String!
+  preview: String
+  category: String!
+  authorId: String!
+  image: String
+  channelId: String
+}
+
+input CreateChannelInput {
+  name: String!
+  description: String
+  avatar: String
+  ownerId: String!
+}
+
+input UpdateChannelInput {
+  name: String
+  description: String
+  avatar: String
+  ownerId: String
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  avatar: String
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  avatar: String
+  id: String!
+}
+
+input AddCommentInput {
+  content: String!
+  authorId: String!
+  articleId: String!
+}
+
+input SubscribeInput {
+  subscriberId: String!
+  channelId: String!
+}
+
+input SaveArticleInput {
+  userId: String!
+  articleId: String!
+}

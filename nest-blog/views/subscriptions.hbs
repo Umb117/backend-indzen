@@ -1,0 +1,29 @@
+<div class="subscriptions">
+    <header class="subscriptions__header">
+        <h1 class="subscriptions__title">Мои подписки</h1>
+        <p class="subscriptions__count">Каналов: <span id="subscriptionsCount">{{subscriptionsCount}}</span></p>
+    </header>
+
+    {{#if hasSubscriptions}}
+    <div class="channels-grid" id="subscriptionsList">
+        {{#each subscriptions}}
+        <div class="channel-card">
+            <img src="{{avatar}}" alt="{{name}}" class="channel-card__avatar">
+            <div class="channel-card__info">
+                <h3 class="channel-card__name">{{name}}</h3>
+                <p class="channel-card__subscribers">{{subscribers}} подписчиков</p>
+                <button class="channel__subscribe-btn subscribed" type="button">Отписаться</button>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <div class="subscriptions__empty" id="emptyState">
+        <div class="empty-state">
+            <img src="/images/bell-off.svg" alt="Нет подписок" class="empty-state__icon" width="120">
+            <h2 class="empty-state__title">У вас пока нет подписок</h2>
+            <p class="empty-state__description">Подписывайтесь на интересные каналы, чтобы видеть их статьи в своей ленте</p>
+        </div>
+    </div>
+    {{/if}}
+</div>

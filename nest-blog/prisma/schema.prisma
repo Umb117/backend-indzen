@@ -1,0 +1,101 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator erd {
+  provider = "prisma-erd-generator"
+  output   = "./ERD.md"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  avatar        String?   @default("/images/user-avatar.png")
+  role     String    @default("USER")
+
+  articles      Article[]
+  comments      Comment[]
+  ownedChannels Channel[] @relation("channel_owner")
+  subscriptions Subscription[] @relation("subscriber")
+  savedArticles SavedArticle[]
+}
+
+model Article {
+  id          String    @id @default(cuid())
+  title       String
+  content     String    @db.Text
+  preview     String?
+  category    String
+  image       String?   @default("/images/article-user-default.jpg")
+  likes       Int       @default(0)
+  createdAt   DateTime  @default(now())
+
+  authorId    String
+  author      User      @relation(fields: [authorId], references: [id])
+  channelId   String?
+  channel     Channel?  @relation(fields: [channelId], references: [id])
+
+  comments    Comment[]
+  savedBy     SavedArticle[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id])
+}
+
+model Channel {
+  id                String    @id @default(cuid())
+  name              String    @unique
+  description       String?   @db.Text
+  avatar            String?   @default("/images/default-channel-avatar.jpg")
+  subscribers_count Int       @default(0)
+  createdAt         DateTime  @default(now())
+
+  ownerId     String
+  owner       User      @relation("channel_owner", fields: [ownerId], references: [id])
+  articles    Article[]
+  subscribers Subscription[]  @relation("channel")
+}
+
+model Subscription {
+  id          String   @id @default(cuid())
+
+  subscriberId String
+  subscriber   User     @relation("subscriber", fields: [subscriberId], references: [id])
+
+  channelId    String
+  channel      Channel  @relation("channel", fields: [channelId], references: [id])
+
+  @@unique([subscriberId, channelId])
+}
+
+model SavedArticle {
+  id        String   @id @default(cuid())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id])
+
+  @@unique([userId, articleId])
+}

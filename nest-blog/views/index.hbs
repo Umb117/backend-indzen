@@ -1,0 +1,32 @@
+<section class="ads" aria-label="Реклама">
+    {{#each ads}}
+        {{> ad-card this}}
+    {{/each}}
+</section>
+
+<section class="news" aria-label="Новости">
+    <h2 class="news__title">Новости</h2>
+    <ul class="news__list">
+        {{#each news}}
+        <li class="news__item"><a href="{{link}}" class="news__link">{{title}}</a></li>
+        {{/each}}
+    </ul>
+</section>
+
+<section class="articles" aria-label="Лента статей">
+    <h2 class="articles__title">Статьи</h2>
+
+    <div class="articles-grid">
+        {{#each articles}}
+            {{> article-card this showSubscribe=true}}
+        {{/each}}
+
+        {{#each userArticles}}
+            {{> article-card this showSubscribe=false}}
+        {{/each}}
+    </div>
+</section>
+
+<template id="userArticleTemplate">
+    {{> article-card}}
+</template>

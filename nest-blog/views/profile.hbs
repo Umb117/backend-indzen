@@ -1,0 +1,29 @@
+<h1>Личный кабинет</h1>
+<p>Привет, {{user.name}}!</p>
+<p>Твой email: {{user.email}}</p>
+<img src="{{user.avatar}}" width="100">
+
+<button id="logout-btn" class="btn-logout">Выйти из аккаунта</button>
+
+<script>
+document.getElementById('logout-btn').addEventListener('click', async () => {
+  try {
+      const response = await fetch('/logout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          credentials: 'include', 
+        });
+
+    if (response.ok) {
+      localStorage.clear();
+      window.location.href = 'auth/login'; 
+    } else {
+      console.error('Не удалось выйти из аккаунта');
+    }
+  } catch (error) {
+    console.error('Ошибка сети:', error);
+  }
+});
+</script>

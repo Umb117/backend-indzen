@@ -1,0 +1,49 @@
+<div class="article-editor">
+    <h1 class="article-editor__title">Создать новую статью</h1>
+
+    <form id="articleForm" class="article-form" action="/articles" method="POST">
+        <div class="form-group">
+            <label for="articleTitle">Заголовок статьи</label>
+            <input type="text" id="articleTitle" name="title" required placeholder="Введите заголовок..." class="form-input">
+        </div>
+
+        <div class="form-group">
+            <label for="articleCategory">Категория</label>
+            <select id="articleCategory" name="category" class="form-select">
+                <option value="tech">Технологии</option>
+                <option value="design">Дизайн</option>
+                <option value="health">Здоровье</option>
+                <option value="travel">Путешествия</option>
+                <option value="science">Наука</option>
+                <option value="other">Другое</option>
+            </select>
+        </div>
+
+        <input type="hidden" name="channelId" value="cl_channel_id_456">
+
+        <div class="form-group">
+            <label for="articlePreview">Краткое описание (превью)</label>
+            <textarea id="articlePreview" name="preview" rows="3" placeholder="Краткое описание, которое будет отображаться в ленте..." class="form-textarea"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Содержание статьи</label>
+            <div id="editor" style="height: 300px;"></div>
+            <input type="hidden" name="content" id="articleContent">
+        </div>
+
+        <div class="form-actions">
+            <button type="button" onclick="location.href='/'" class="btn btn-secondary">Отмена</button>
+            <button type="submit" class="btn btn-primary">Опубликовать статью</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('articleForm');
+    form.onsubmit = function() {
+        const content = document.querySelector('#editor .ql-editor').innerHTML;
+        
+        document.getElementById('articleContent').value = content;
+    };
+</script>

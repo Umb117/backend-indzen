@@ -1,0 +1,67 @@
+<article class="article" id="userArticleContainer" 
+         data-article-id="{{article.id}}" 
+         data-mock-user-id="{{mockUserId}}">
+    
+    {{#if article}}
+        <header class="article__header">
+            <div class="channel">
+                <img src="{{article.author.avatar}}" alt="Аватар" class="channel__avatar">
+                <div class="channel__info">
+                    <strong class="channel__name">{{article.author.name}}</strong>
+                    <span class="channel__subscribers">100 подписчиков</span> </div>
+                <button class="channel__subscribe-btn" type="button">Подписаться</button>
+            </div>
+
+            <h1 class="article__title">{{article.title}}</h1>
+            <time class="article__date">{{article.createdAt}}</time>
+        </header>
+
+        <div class="article__content">
+            {{{article.content}}}
+        </div>
+
+        <footer class="article__actions">
+            <div class="actions">
+                <button type="button" class="actions__button actions__button--like">
+                    <img src="/images/like-icon.png" alt="Нравится" width="20">
+                    <span class="actions__count">0</span>
+                </button>
+                <button type="button" class="actions__button actions__button--comment">
+                    <img src="/images/comment-icon.png" alt="Комментарии" width="20">
+                    <span class="actions__count">{{article.comments.length}}</span>
+                </button>
+            </div>
+        </footer>
+
+        <section class="comments-section">
+            <h2 class="comments-section__title">Комментарии</h2>
+
+            {{> comment-form session=session}}
+
+            <div id="commentsList" class="comments-list">
+                {{#each article.comments}}
+                    <article class="comment" data-comment-id="{{this.id}}">
+                        <div class="comment__header">
+                            <div class="comment__author">
+                                <img src="{{this.author.avatar}}" alt="Аватар" class="comment__avatar">
+                                <div class="comment__info">
+                                    <strong class="comment__name">{{this.author.name}}</strong>
+                                    <time class="comment__date">{{this.createdAt}}</time>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comment__content">
+                            <p class="comment__text">{{this.content}}</p>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="comments-empty" id="commentsEmptyState">
+                        <p>Пока нет комментариев. Будьте первым!</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+    {{else}}
+        <h2>Статья не найдена</h2>
+    {{/if}}
+</article>
